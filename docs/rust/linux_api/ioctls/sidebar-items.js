@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["IoctlRequest"]};
+window.SIDEBAR_ITEMS = {"constant":["LINUX_TCGETS2","LINUX_TCSETS2","LINUX_TCSETSF2","LINUX_TCSETSW2"],"enum":["IoctlRequest"]};
