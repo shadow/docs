@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["SyscallContext","SyscallHandler"],"trait":["SyscallHandlerFn"]};
+window.SIDEBAR_ITEMS = {"enum":["SyscallStatus"],"struct":["SyscallContext","SyscallHandler"],"trait":["SyscallHandlerFn"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["SyscallError","SyscallReturn"],"struct":["Blocked","Failed","ForeignArrayPtr","SyscallReturnBlocked","SyscallReturnDone"],"type":["SyscallResult"]};
+window.SIDEBAR_ITEMS = {"enum":["SyscallError","SyscallReturn"],"struct":["Blocked","Failed","ForeignArrayPtr","SyscallReturnBlockedOnLegacyFile","SyscallReturnBlockedOnLegacyFileWithTimeout","SyscallReturnDone"],"type":["SyscallResult"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["ResumeResult"],"struct":["ManagedThread"]};
+window.SIDEBAR_ITEMS = {"struct":["ManagedThread"]};

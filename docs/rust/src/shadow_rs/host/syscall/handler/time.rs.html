@@ -289,31 +289,33 @@
 <a href=#289 id=289 data-nosnippet>289</a>        }
 <a href=#290 id=290 data-nosnippet>290</a>
 <a href=#291 id=291 data-nosnippet>291</a>        <span class="comment">// Condition will exist after a wakeup.
-<a href=#292 id=292 data-nosnippet>292</a>        </span><span class="kw">let </span><span class="prelude-val">Some</span>(cond) = ctx.objs.thread.syscall_condition() <span class="kw">else </span>{
-<a href=#293 id=293 data-nosnippet>293</a>            <span class="comment">// Didn't sleep yet; block the thread now.
-<a href=#294 id=294 data-nosnippet>294</a>            </span><span class="kw">return </span><span class="prelude-val">Err</span>(SyscallError::new_blocked_until(abs_wakeup_time, <span class="bool-val">false</span>));
-<a href=#295 id=295 data-nosnippet>295</a>        };
-<a href=#296 id=296 data-nosnippet>296</a>
-<a href=#297 id=297 data-nosnippet>297</a>        <span class="comment">// Woke up from sleep. We must have set a timeout to sleep.
-<a href=#298 id=298 data-nosnippet>298</a>        </span><span class="kw">let </span>expected_wakeup_time = cond.timeout().unwrap();
-<a href=#299 id=299 data-nosnippet>299</a>
-<a href=#300 id=300 data-nosnippet>300</a>        <span class="kw">if </span>expected_wakeup_time &lt;= now {
-<a href=#301 id=301 data-nosnippet>301</a>            <span class="comment">// Successful sleep and wakeup!
-<a href=#302 id=302 data-nosnippet>302</a>            </span><span class="prelude-val">Ok</span>(())
-<a href=#303 id=303 data-nosnippet>303</a>        } <span class="kw">else </span>{
-<a href=#304 id=304 data-nosnippet>304</a>            <span class="comment">// Possibly write out the remaining time until the expected wakeup.
-<a href=#305 id=305 data-nosnippet>305</a>            </span><span class="kw">if </span>!remain_ptr.is_null() &amp;&amp; !flags.contains(ClockNanosleepFlags::TIMER_ABSTIME) {
-<a href=#306 id=306 data-nosnippet>306</a>                <span class="kw">let </span>remain_time =
-<a href=#307 id=307 data-nosnippet>307</a>                    linux_api::time::timespec::try_from(expected_wakeup_time - now).unwrap();
-<a href=#308 id=308 data-nosnippet>308</a>                ctx.objs
-<a href=#309 id=309 data-nosnippet>309</a>                    .process
-<a href=#310 id=310 data-nosnippet>310</a>                    .memory_borrow_mut()
-<a href=#311 id=311 data-nosnippet>311</a>                    .write(remain_ptr, <span class="kw-2">&amp;</span>remain_time)<span class="question-mark">?</span>;
-<a href=#312 id=312 data-nosnippet>312</a>            }
-<a href=#313 id=313 data-nosnippet>313</a>
-<a href=#314 id=314 data-nosnippet>314</a>            <span class="comment">// Encodes that we were interrupted but will return EINTR to the plugin.
-<a href=#315 id=315 data-nosnippet>315</a>            </span><span class="prelude-val">Err</span>(SyscallError::new_interrupted(<span class="bool-val">false</span>))
-<a href=#316 id=316 data-nosnippet>316</a>        }
-<a href=#317 id=317 data-nosnippet>317</a>    }
-<a href=#318 id=318 data-nosnippet>318</a>}
+<a href=#292 id=292 data-nosnippet>292</a>        </span><span class="kw">let </span>expected_wakeup_time = {
+<a href=#293 id=293 data-nosnippet>293</a>            <span class="kw">let </span><span class="prelude-val">Some</span>(cond) = <span class="kw-2">&amp;</span>ctx.pending_cond <span class="kw">else </span>{
+<a href=#294 id=294 data-nosnippet>294</a>                <span class="comment">// Didn't sleep yet; block the thread now.
+<a href=#295 id=295 data-nosnippet>295</a>                </span><span class="kw">return </span><span class="prelude-val">Err</span>(SyscallError::new_blocked_until(abs_wakeup_time, <span class="bool-val">false</span>));
+<a href=#296 id=296 data-nosnippet>296</a>            };
+<a href=#297 id=297 data-nosnippet>297</a>
+<a href=#298 id=298 data-nosnippet>298</a>            <span class="comment">// Woke up from sleep. We must have set a timeout to sleep.
+<a href=#299 id=299 data-nosnippet>299</a>            </span>cond.timeout().unwrap()
+<a href=#300 id=300 data-nosnippet>300</a>        };
+<a href=#301 id=301 data-nosnippet>301</a>
+<a href=#302 id=302 data-nosnippet>302</a>        <span class="kw">if </span>expected_wakeup_time &lt;= now {
+<a href=#303 id=303 data-nosnippet>303</a>            <span class="comment">// Successful sleep and wakeup!
+<a href=#304 id=304 data-nosnippet>304</a>            </span><span class="prelude-val">Ok</span>(())
+<a href=#305 id=305 data-nosnippet>305</a>        } <span class="kw">else </span>{
+<a href=#306 id=306 data-nosnippet>306</a>            <span class="comment">// Possibly write out the remaining time until the expected wakeup.
+<a href=#307 id=307 data-nosnippet>307</a>            </span><span class="kw">if </span>!remain_ptr.is_null() &amp;&amp; !flags.contains(ClockNanosleepFlags::TIMER_ABSTIME) {
+<a href=#308 id=308 data-nosnippet>308</a>                <span class="kw">let </span>remain_time =
+<a href=#309 id=309 data-nosnippet>309</a>                    linux_api::time::timespec::try_from(expected_wakeup_time - now).unwrap();
+<a href=#310 id=310 data-nosnippet>310</a>                ctx.objs
+<a href=#311 id=311 data-nosnippet>311</a>                    .process
+<a href=#312 id=312 data-nosnippet>312</a>                    .memory_borrow_mut()
+<a href=#313 id=313 data-nosnippet>313</a>                    .write(remain_ptr, <span class="kw-2">&amp;</span>remain_time)<span class="question-mark">?</span>;
+<a href=#314 id=314 data-nosnippet>314</a>            }
+<a href=#315 id=315 data-nosnippet>315</a>
+<a href=#316 id=316 data-nosnippet>316</a>            <span class="comment">// Encodes that we were interrupted but will return EINTR to the plugin.
+<a href=#317 id=317 data-nosnippet>317</a>            </span><span class="prelude-val">Err</span>(SyscallError::new_interrupted(<span class="bool-val">false</span>))
+<a href=#318 id=318 data-nosnippet>318</a>        }
+<a href=#319 id=319 data-nosnippet>319</a>    }
+<a href=#320 id=320 data-nosnippet>320</a>}
 </code></pre></div></section></main></body></html>

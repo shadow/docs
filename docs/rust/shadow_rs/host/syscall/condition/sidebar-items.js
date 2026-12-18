@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["SyscallCondition","SyscallConditionRef","SyscallConditionRefMut"]};
+window.SIDEBAR_ITEMS = {"struct":["SyscallCondition"]};
